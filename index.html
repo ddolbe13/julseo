@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>줄을 서시오</title>
-<meta name="description" content="몰래 미는 관리를 정승으로 만드는 3~6인 보드게임. 링크를 열고 방 번호만 넣으면 됩니다.">
+<meta name="description" content="다섯 관리의 출셋길에 돈을 거는 3~6인 보드게임. 링크를 열고 방 번호만 넣으면 됩니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Song+Myung&display=swap">
 <style>
 :root{color-scheme:light;--bg:#1c3d70;--deep:#142d55;--paper:#f8f2e2;--line:#c9b88f;--ink:#1d1a16;--red:#cf3a2b;--gold:#f0c04a}
@@ -41,7 +41,7 @@ input,select{width:100%;min-height:44px;border:1px solid #9b8b66;border-radius:8
 </style>
 <main id="home" class="wrap">
   <h1>줄을 서시오</h1>
-  <p>출세할 관리에게 줄을 대고, 내가 몰래 미는 사람을 정승으로 만드세요. 3~6명.</p>
+  <p>다섯 관리가 영의정 자리를 두고 산길을 오릅니다. 누가 출세할지 돈을 거세요. 3~6명, 20~30분.</p>
   <svg id="pose" viewBox="0 0 500 184" role="img" aria-label="층층이 올라탄 관리들"></svg>
   <div class="doors">
     <section>
@@ -56,7 +56,7 @@ input,select{width:100%;min-height:44px;border:1px solid #9b8b66;border-radius:8
       <p>혼자 컴퓨터와 하거나, 기기 하나를 돌려가며 합니다.</p>
       <label>사람<select id="hu"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명</option></select></label>
       <label>컴퓨터<select id="bo"><option value="0">없음</option><option value="1">1명</option><option value="2">2명</option><option value="3" selected>3명</option></select></label>
-      <label class="ck"><input type="checkbox" id="sp">짧게 하기 (영의정이 나오면 끝)</label>
+      <label class="ck"><input type="checkbox" id="sp" checked>출신별 특기 쓰기</label>
       <button class="main" id="lo">바로 시작</button>
     </section>
   </div>
@@ -76,7 +76,7 @@ input,select{width:100%;min-height:44px;border:1px solid #9b8b66;border-radius:8
   <div class="no" id="rno"></div>
   <p>초대 링크를 보내거나 번호를 알려주세요. 3명보다 적으면 컴퓨터가 채워요.</p>
   <ul id="seats"></ul>
-  <label class="ck" id="spl"><input type="checkbox" id="sp2">짧게 하기 (영의정이 나오면 끝)</label>
+  <label class="ck" id="spl"><input type="checkbox" id="sp2" checked>출신별 특기 쓰기</label>
   <div class="row"><button id="cp">초대 링크 복사</button><button class="main" id="go">시작하기</button><button class="leave">나가기</button></div>
   <p id="lmsg" role="status"></p>
 </main>
@@ -97,17 +97,6 @@ input,select{width:100%;min-height:44px;border:1px solid #9b8b66;border-radius:8
 .lab{position:absolute;left:50%;transform:translateX(-50%);background:#fffaf0;border:2px solid #6b604a;border-radius:9px 9px 3px 3px;padding:3px 7px 2px;line-height:1.05;text-align:center;white-space:nowrap}
 .lab b{font:400 16px/1 "Song Myung",serif}.lab small{font-size:13px}
 @media(max-width:620px){.lab b,.lab small{display:block}}
-.gt .lab{background:var(--gold)}.lab i{display:block;font:normal 13px/1.1 "Gowun Dodum",sans-serif;color:#8d2117}
-.tok{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #fff;color:#fff;font:400 13px/1 "Song Myung",serif;box-shadow:0 0 0 1px #0004}
-.rows{display:grid;gap:5px}
-.row1{display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 6px 3px 4px}
-.row1 svg,.osa svg{width:46px;overflow:visible}.row1.used>svg{opacity:.35}.row1 button{padding:6px 10px;white-space:nowrap}.row1 button.main{min-height:44px!important;width:auto!important;font-size:17px!important}
-.row1 em{grid-column:3/-1;font:400 19px/1 "Song Myung",serif;color:var(--red);padding:0 8px}
-.ln{display:flex;gap:2px;margin-top:2px;min-height:22px}.ln small{color:#6b5a38}
-.osa{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid var(--red);width:100%}.osa small{display:block}
-.sec{display:flex;align-items:center;gap:10px;background:#efe3c4;border-radius:10px;padding:4px 10px}.sec svg{width:46px;flex:none}.sec span{flex:1;line-height:1.25}.sec b{display:block;font:400 21px/1.1 "Song Myung",serif}
-#pk{box-shadow:inset 0 0 0 2px var(--ink)}
-.fw{display:flex;align-items:center;gap:8px}.fw svg{width:36px}
 .goal .lab{background:var(--red);color:#fff;border-color:var(--gold)}
 .cell.can{cursor:pointer;z-index:35}
 .cell.can::after{content:"";position:absolute;left:6%;right:6%;top:44px;height:46px;border:4px dashed var(--red);border-radius:50%;background:#fff9}
@@ -194,76 +183,104 @@ dialog p,dialog ul{margin:0 0 8px}dialog ul{padding-left:20px}
 </style>
 <dialog id="rules">
   <h2>노는 법</h2>
-  <p>돈이 가장 많은 사람이 이깁니다. 다섯 관리는 모두의 말이고, 그중 한 명이 <b>내가 몰래 미는 관리</b>입니다. 남에게 말하지 마세요.</p>
-  <h3>내 차례에 할 일</h3>
+  <p>다섯 관리는 모두의 말입니다. 누가 출세할지 맞혀 돈을 가장 많이 모으면 이깁니다. 3냥으로 시작합니다.</p>
+  <h3>자기 차례에 하나만</h3>
   <ul>
-    <li><b>줄 서기</b> (안 해도 됨): 관리 한 명에게 돈을 내고 줄을 섭니다. 첫 번째는 2냥, 그다음은 3, 4, 5냥으로 늦을수록 비쌉니다.</li>
-    <li><b>천거</b>: 이번 인사철에 아직 안 움직인 관리를 골라 윤목을 굴립니다. 다섯 명이 다 움직이면 새 인사철이 되고 모두 1냥을 받습니다.</li>
+    <li><b>호패 뽑기</b>: 뽑힌 관리가 윤목대로 움직이고 1냥을 받습니다. 1은 1칸 좌천, 2는 1칸, 3은 2칸, 4는 3칸. <b>5는 2칸 가고 한 번 더</b> 굴립니다. 한 번 더는 차례마다 한 번뿐이라, 또 5가 나와도 거기서 멈춥니다.</li>
+    <li><b>이번 고과</b>: 고과가 끝날 때 가장 앞설 관리의 표를 집습니다. 1등이면 표에 적힌 돈, 2등이면 1냥을 받습니다. 빗나가면 1냥을 잃습니다. 첫 표는 5냥이지만, <b>고과를 선두로 시작한 관리만 3냥</b>입니다.</li>
+    <li><b>영의정, 꼴찌</b>: 게임이 끝날 때 1등이나 꼴찌일 관리를 몰래 겁니다. 맞힌 순서대로 8, 5, 3, 2, 1냥, 틀리면 1냥을 잃습니다. 관리마다 한 번만 걸 수 있습니다.</li>
+    <li><b>상소</b>: 빈칸에 천거(+1)나 탄핵(-1)을 놓습니다. 누가 걸릴 때마다 1냥. 고과마다 한 번이고, 다른 상소와 붙여 놓을 수 없습니다.</li>
   </ul>
-  <h3>윤목</h3>
-  <p>2는 1칸, 3은 2칸, 4는 3칸, 5는 2칸 가고 한 번 더 굴립니다. <b>1이 나오면 어사 출두!</b> 굴린 사람이 칸을 하나 골라, 맨 위 관리를 지나온 마지막 문턱(종9품, 종6품, 정3품)으로 돌려보냅니다.</p>
-  <h3>업고 가기</h3>
-  <p>같은 칸에 가면 위에 올라탑니다. 아래 사람이 움직이면 위 사람도 같이 갑니다.</p>
-  <h3>돈이 나오는 때</h3>
-  <p>관리가 문턱에 처음 오르면, 그 관리에게 선 줄마다 돈을 받습니다. 종6품 1냥, 정3품 2냥, 영의정 6냥, 좌의정 4냥, 우의정 2냥. 정3품에 오른 관리에게는 더 줄을 설 수 없습니다.</p>
-  <h3>끝</h3>
-  <p>정1품에 오른 순서대로 영의정, 좌의정, 우의정이 되고, 셋이 다 차면 끝납니다. 내가 몰래 민 관리가 1등이면 8냥, 2등 5냥, 3등 3냥을 더 받습니다. 먼저 하는 사람은 4냥, 뒤에 하는 사람은 최대 6냥으로 시작합니다.</p>
+  <h3>줄타기</h3>
+  <p>같은 칸에 가면 먼저 온 사람 위에 올라탑니다. 아래 사람이 움직이면 위 사람도 같이 갑니다. 같은 칸이면 위에 있을수록 앞선 것입니다. 상소에 밀려 되돌아가면 줄 맨 밑으로 들어갑니다.</p>
+  <h3>출신별 특기</h3>
+  <ul id="tl"></ul>
+  <p>다른 관리와 다른 점만 적었습니다. 외우지 않아도 자동으로 적용되고, 처음 화면에서 끌 수 있습니다.</p>
+  <h3>변고</h3>
+  <p>간신이나 암행어사가 거꾸로 내려옵니다. 위에 탄 사람도 같이 끌려가고, 암행어사는 멈춘 칸의 맨 위 관리를 한 칸 좌천시킵니다. 맨 아래를 지나면 혼자 정1품으로 돌아갑니다.</p>
+  <h3>고과와 끝</h3>
+  <p>호패 6개 중 5개가 나오면 고과를 정산합니다. 누군가 정1품에 오르면 즉시 끝나고 최종 베팅을 공개합니다.</p>
   <button class="main" id="rc">닫기</button>
 </dialog>
 <dialog id="over"><div id="ob"></div></dialog>
+
 <script src="config.js"></script>
 <script id="engine">
-/* 규칙: 내 차례에 (1) 줄 서기, 안 해도 됨 (2) 관리 하나를 골라 천거 */
-const N=18,OFF="abcde",K={a:["문과","文"],b:["무과","武"],c:["은일","隱"],d:["남행","南"],e:["군졸","卒"],Y:["암행어사","御"]};
-const SLOT=4,G1=6,G2=13,JUNG=["영의정","좌의정","우의정"],JP=[6,4,2],BON=[8,5,3],GP=[1,2];
-const R=n=>Math.floor(Math.random()*n),one=a=>a[R(a.length)];
+const N=18,OFF="abcde",K={a:["문과","文"],b:["무과","武"],c:["은일","隱"],d:["남행","南"],e:["군졸","卒"],X:["간신","奸"],Y:["암행어사","御"]};
+const PAY=[8,5,3,2,1],TK=[5,3,2,2],MV=[0,-1,1,2,3,2],VM=[0,1,1,2,3,2];
+const R=n=>Math.floor(Math.random()*n),isOff=k=>OFF.includes(k),one=a=>a[R(a.length)];
 const RANK=[];for(let g=9;g>0;g--)RANK.push("종"+g+"품","정"+g+"품");
-const find=(b,k)=>b.findIndex(s=>s.includes(k)),gateOf=p=>p>=G2?2:p>=G1?1:0;
-const rank=S=>{let r=S.jung;for(let i=N-1;i>=0;i--)r+=[...S.b[i]].reverse().filter(k=>!r.includes(k)).join("");return r};
-function newGame(ps,short){
-  const b=Array(N).fill(""),deck=[...OFF,...OFF].sort(()=>Math.random()-.5);b[0]=[...OFF].sort(()=>Math.random()-.5).join("");
-  const goal=short?1:3;
-  const t0=R(ps.length);
-  return{r:4,goal,g:Date.now().toString(36)+R(999),v:0,ps:ps.map((p,i)=>({id:p.id,name:p.name,bot:!!p.bot,m:4+Math.floor((i-t0+ps.length)%ps.length/2),pat:deck[i]})),turn:t0,b,line:{a:[],b:[],c:[],d:[],e:[]},gate:{a:0,b:0,c:0,d:0,e:0},used:"",jung:"",season:1,step:"pick",stood:false,over:false,last:{fr:[],cap:"벼슬길이 열렸습니다. 줄을 서시오!"},log:[]}}
-const canPick=(S,k)=>!S.used.includes(k)&&!S.jung.includes(k);
-const price=(S,k)=>S.line[k].length+2;
-const canLine=(S,k)=>!S.stood&&S.step==="pick"&&S.gate[k]<2&&S.line[k].length<SLOT&&S.ps[S.turn].m>=price(S,k);
-const spots=S=>S.b.map((s,p)=>s&&p<N-1?p:-1).filter(p=>p>=0);
-function payout(S,k,n,fr,why){const got=S.ps.map((_,i)=>S.line[k].filter(x=>x===i).length*n);got.forEach((v,i)=>S.ps[i].m+=v);fr.push({e:"pay",k,why,got})}
-function roll(S,k,fr,again){
-  const r=1+R(5);fr.push({e:"roll",r,k,ag:r===5&&!again});
-  if(r===1){S.step="osa";fr.push({e:"osa"});return}
-  const n=[0,0,1,2,3,2][r],f=find(S.b,k),i=S.b[f].indexOf(k),u=S.b[f].slice(i),t=Math.min(N-1,f+n);
-  S.b[f]=S.b[f].slice(0,i);S.b[t]+=u;const top=u[u.length-1];
-  fr.push({e:"mv",u,f,t,b:[...S.b],say:u.length>1?[top,one(["줄 잘 섰다!","공짜 승진이오!","이 줄이 맞네!"])]:null});
-  for(const y of [...u].reverse())while(S.gate[y]<2&&gateOf(t)>S.gate[y]){payout(S,y,GP[S.gate[y]],fr,S.gate[y]?"당상관":"참상관");S.gate[y]++}
-  if(t===N-1){for(const y of [...u].reverse()){if(S.jung.length<3){const j=S.jung.length;S.jung+=y;fr.push({e:"jung",k:y,j});payout(S,y,JP[j],fr,JUNG[j])}else S.jung+=y}S.b[t]="";fr.push({e:"set",b:[...S.b]});return}
-  if(r===5&&!again)roll(S,k,fr,true)}
-function finish(S,lines){
-  if(S.jung.length>=S.goal){S.over=true;const r=rank(S);S.fin=S.ps.map(p=>{const q=r.indexOf(p.pat),n=BON[q]||0;p.m+=n;return[p.pat,q,n]});lines.push(`${K[S.jung[0]][0]} 출신이 영의정에 올랐다`);return}
-  S.step="pick";S.stood=false;
-  if([...OFF].every(k=>!canPick(S,k))){S.used="";S.season++;S.ps.forEach(p=>p.m++);S.last.season=true;lines.push("새 인사철, 모두 녹봉 1냥")}
-  S.turn=(S.turn+1)%S.ps.length}
+const find=(b,k)=>b.findIndex(s=>s.includes(k));
+const rank=b=>{let r="";for(let i=N-1;i>=0;i--)r+=[...b[i]].reverse().filter(isOff).join("");return r};
+/* 출신별 특기: 윤목 r이 나왔을 때 실제로 가는 칸 수 */
+let SP=true;
+const TAL={a:["장원급제","4가 나오면 4칸","4면 4칸"],b:["장사","업고 뛰면 1칸 더","업으면 +1칸"],c:["무욕","좌천되지 않음","좌천 없음"],d:["집안 덕","정7품까지 1칸 더","정7품까지 +1칸"],e:["한 방","3은 1칸, 5는 4칸에 한 번 더","5면 4칸, 3은 1칸"]};
+function steps(b,k,r){
+  if(!isOff(k))return[-VM[r],false];const n=MV[r];if(!SP)return[n,false];
+  const f=find(b,k),m=k==="a"?(r===4?4:n):k==="b"?(n>0&&[...b[f].slice(b[f].indexOf(k)+1)].some(isOff)?n+1:n):k==="c"?Math.max(0,n):k==="d"?(n>0&&f<6?n+1:n):(r===3?1:r===5?4:n);
+  return[m,m>n]}
+/* 움직임은 out.fr에 장면으로 쌓인다: mv 이동, tile 상소, warp 간신·어사 복귀, no 제자리, hit 출두 */
+function put(b,k,d,tiles,out,solo){
+  const f=find(b,k),i=b[f].indexOf(k),u=solo?k:b[f].slice(i);let to=f+d;
+  if(to<0&&isOff(k)){out.fr.push({e:"no",say:[k,"더 내려갈 데도 없소"]});return}
+  b[f]=solo?b[f].replace(k,""):b[f].slice(0,i);
+  if(to<0){b[0]+=u.slice(1);b[N-1]+=k;out.fr.push({e:"warp",b:[...b],say:[k,"조정으로 돌아가노라"]});return}
+  to=Math.min(N-1,to);const up=d>0,t=tiles[to],top=u[u.length-1];let had=b[to],under=false;
+  const v=[...b];v[to]+=u;
+  out.fr.push({e:"mv",u,f,t:to,b:v,say:u.length>1&&isOff(top)?[top,up?one(["줄 잘 섰다!","공짜 승진이오!","이 줄이 맞네!"]):one(["이 줄이 아닌가벼","나는 왜?!","내려주시오!"])]:up?null:[k,k==="X"?"같이 갑시다, 흐흐":k==="Y"?"게 섰거라":"아이고, 내 벼슬"]});
+  if(t){out.pay.push(t.p);out.fr.push({e:"tile",d:t.d,p:t.p,say:[k,t.d>0?"성은이 망극하옵니다":"억울하옵니다!"]});
+    const f2=to;to=Math.max(0,Math.min(N-1,to+t.d));under=(t.d>0)!==up;had=b[to];b[to]=under?u+b[to]:b[to]+u;out.fr.push({e:"mv",u,f:f2,t:to,b:[...b]})}
+  else b[to]+=u;
+  const h=[...had].filter(isOff);
+  if(k==="Y"&&h.length){const w=h[h.length-1];out.fr.push({e:"hit",say:["Y","암행어사 출두요!"]});put(b,w,-1,tiles,out,true)}
+}
+const ended=b=>[...b[N-1]].some(isOff);
+function draw(b,bag,tiles){
+  const c=bag.splice(R(bag.length),1)[0],k=c==="V"?(R(2)?"X":"Y"):c,out={k,c,r:[],fr:[{e:"bag",k}],pay:[]};let r;
+  do{r=1+R(5);out.r.push(r);const[n,sp]=steps(b,k,r);out.fr.push({e:"roll",r,k,n,sp,ag:r===5&&out.r.length<2});if(n)put(b,k,n,tiles,out);else out.fr.push({e:"no",say:[k,"나는 욕심이 없소"]})}while(r===5&&!ended(b)&&out.r.length<2);
+  return out}
+const newBag=()=>[...OFF,"V"],newTk=b=>Object.fromEntries([...OFF].map(k=>[k,k===rank(b)[0]?[3,2,2,2]:[...TK]])) /* 선두로 출발한 관리는 첫 표가 3냥 */;
+function newGame(ps,sp=true){
+  const b=Array(N).fill("");for(const k of [...OFF].sort(()=>Math.random()-.5))b[R(3)]+=k;b[N-1]="XY";
+  return{r:3,sp,g:Date.now().toString(36)+R(999),v:0,ps:ps.map(p=>({id:p.id,name:p.name,bot:!!p.bot,m:3,t:[],f:"",u:false})),turn:R(ps.length),b,tiles:{},bag:newBag(),out:[],tk:newTk(b),win:[],lose:[],leg:1,over:false,last:{fr:[],cap:"벼슬길이 열렸습니다. 줄을 서시오!"},log:[]}}
+const canTile=(S,p)=>p>0&&p<N-1&&!S.b[p]&&!S.tiles[p]&&!S.tiles[p-1]&&!S.tiles[p+1]&&!S.ps[S.turn].u;
 function apply(S0,a){
-  const S=JSON.parse(JSON.stringify(S0)),P=S.ps[S.turn];if(S.over)return null;const fr=[],lines=[];let cap;S.last={fr,by:S.turn,t:a.t,k:a.k};
-  if(a.t==="line"){if(!canLine(S,a.k))return null;const c=price(S,a.k);P.m-=c;S.line[a.k].push(S.turn);S.stood=true;cap=`${P.name}: ${K[a.k][0]}에게 ${c}냥 내고 줄 섰다`}
-  else if(a.t==="pick"){if(S.step!=="pick"||!OFF.includes(a.k)||!canPick(S,a.k))return null;S.used+=a.k;roll(S,a.k,fr);const rs=fr.filter(f=>f.e==="roll").map(f=>f.r);cap=`${P.name}: ${K[a.k][0]} 천거, 윤목 ${rs.join(" → ")}`;if(S.step!=="osa")finish(S,lines)}
-  else if(a.t==="osa"){if(S.step!=="osa"||!spots(S).includes(a.p))return null;const s=S.b[a.p],k=s[s.length-1],to=[0,G1,G2][S.gate[k]];
-    S.b[a.p]=s.slice(0,-1);S.b[to]=k+S.b[to];fr.push({e:"hit",p:a.p,k,to,b:[...S.b]});cap=`${P.name}: 어사 출두! ${K[k][0]}, ${RANK[to]}${to===a.p?" 맨 밑으로":"으로"} 좌천`;S.last.k=k;finish(S,lines)}
+  const S=JSON.parse(JSON.stringify(S0)),P=S.ps[S.turn],nm=P.name;if(S.over)return null;SP=S.sp===true;
+  const pay=(p,n)=>{p.m=Math.max(0,p.m+n)},last={fr:[],by:S.turn,t:a.t};let cap;
+  if(a.t==="draw"){
+    const o=draw(S.b,S.bag,S.tiles);S.out.push(o.c);pay(P,1);o.pay.forEach(i=>pay(S.ps[i],1));last.fr=o.fr;last.k=o.k;
+    cap=`${nm}: ${K[o.k][0]}, 윤목 ${o.r.join(" → ")}`;
+  }else if(a.t==="tk"){const v=S.tk[a.k]?.shift();if(!v)return null;P.t.push([a.k,v]);last.k=a.k;cap=`${nm}: 이번 고과는 ${K[a.k][0]}! ${v}냥 표`}
+  else if(a.t==="tile"){if(!canTile(S,a.p))return null;S.tiles[a.p]={p:S.turn,d:a.d};P.u=true;cap=`${nm}: ${RANK[a.p]}에 ${a.d>0?"천거":"탄핵"} 상소!`}
+  else if(a.t==="fin"){if(P.f.includes(a.k)||!isOff(a.k))return null;P.f+=a.k;S[a.w?"win":"lose"].push([S.turn,a.k]);cap=`${nm}: ${a.w?"영의정":"꼴찌"}을 몰래 점찍었다`.replace("꼴찌을","꼴찌를")}
   else return null;
-  S.v++;S.last.cap=cap;S.log=[...lines.reverse(),cap,...S.log].slice(0,14);return S}
-/* 컴퓨터: 남의 카드는 보지 않는다 */
+  const lines=[cap];S.over=ended(S.b);
+  if(S.over||S.out.length>=5){
+    const r=rank(S.b),got=S.ps.map(p=>{let g=0;for(const [k,v] of p.t)g+=k===r[0]?v:k===r[1]?1:-1;pay(p,g);p.t=[];p.u=false;return g});
+    last.res={leg:S.leg,r,got};lines.push(`${S.leg}차 고과 1등 ${K[r[0]][0]}, 2등 ${K[r[1]][0]}`);
+    S.tiles={};S.out=[];S.bag=newBag();S.tk=newTk(S.b);
+    if(S.over){S.fin={};for(const [l,w] of [["win",r[0]],["lose",r[4]]]){let n=0;S.fin[l]=S[l].map(([p,k])=>{const g=k===w?PAY[Math.min(n++,4)]:-1;pay(S.ps[p],g);return[p,k,g]})}lines.push(`${K[r[0]][0]} 출신이 영의정에 올랐다`)}
+    else S.leg++}
+  if(!S.over)S.turn=(S.turn+1)%S.ps.length;
+  S.v++;last.cap=cap;S.last=last;S.log=[...lines.reverse(),...S.log].slice(0,14);return S}
+function odds(S,n,full){
+  const w={},s={},l={};for(const k of OFF)w[k]=s[k]=l[k]=0;
+  for(let i=0;i<n;i++){const b=[...S.b];let bag=[...S.bag],c=S.out.length,ti=S.tiles,g=0;
+    while(!ended(b)&&g++<200){if(c>=5){if(!full)break;c=0;bag=newBag();ti={}}draw(b,bag,ti);c++}
+    const r=rank(b);w[r[0]]+=1/n;s[r[1]]+=1/n;l[r[4]]+=1/n}
+  return{w,s,l}}
 function think(S){
-  const i=S.turn,P=S.ps[i],r=rank(S),W=k=>S.jung.includes(k)?0:(P.pat===k?6:0)+S.line[k].reduce((s,x)=>s+(x===i?2:-.6),0);
-  if(S.step==="osa"){const p=spots(S).map(p=>{const k=S.b[p].at(-1),d=p-[0,G1,G2][S.gate[k]];return[-W(k)*(1+d*.5)+d*.25+Math.random(),p]}).sort((a,b)=>b[0]-a[0])[0][1];return{t:"osa",p}}
-  const E=k=>{const q=r.indexOf(k),j=S.goal===3?[4.1,2.9,2.3,1.6,1.1]:[2.4,1.4,.9,.6,.4];let e=j[q];if(S.gate[k]<1)e+=.93;if(S.gate[k]<2)e+=2*(S.goal===3?[.95,.9,.8,.7,.6]:[.95,.85,.7,.5,.35])[q];return e*.85-price(S,k)+(P.pat===k?.5:0)+Math.random()*.8};
-  const c=[...OFF].filter(k=>canLine(S,k)).map(k=>[E(k),k]).sort((a,b)=>b[0]-a[0])[0];if(c&&c[0]>.6)return{t:"line",k:c[1]};
-  return{t:"pick",k:[...OFF].filter(k=>canPick(S,k)).map(k=>{const p=find(S.b,k);return[[...S.b[p].slice(S.b[p].indexOf(k))].reduce((s,y)=>s+W(y),0)+Math.random()*1.5,k]}).sort((a,b)=>b[0]-a[0])[0][1]}}
+  SP=S.sp===true;  const P=S.ps[S.turn],o=odds(S,120);let best=null,e=1.3+Math.random()*.5;
+  for(const k of OFF){const v=S.tk[k][0];if(!v)continue;const x=o.w[k]*v+o.s[k]-(1-o.w[k]-o.s[k]);if(x>e){e=x;best={t:"tk",k}}}
+  if(find(S.b,rank(S.b)[0])>7&&Math.random()<.6){const f=odds(S,60,true);
+    for(const w of [1,0])for(const k of OFF){if(P.f.includes(k))continue;const p=(w?f.w:f.l)[k],x=p*PAY[Math.min(4,S[w?"win":"lose"].length)]-(1-p);if(p>.4&&x>e){e=x;best={t:"fin",w,k}}}}
+  if(!best&&Math.random()<.2){const c=[];for(let p=1;p<N-1;p++)if(canTile(S,p)&&[1,2,3].some(d=>S.b[p-d]&&[...S.b[p-d]].some(isOff)))c.push(p);if(c.length)best={t:"tile",p:one(c),d:R(2)?1:-1}}
+  return best||{t:"draw"}}
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const PC=["#d8412f","#2f6fc2","#1f8a5f","#8b48b0","#c77700","#3a3f4b"];
+const COL={a:["#cf3a2b","#fff"],b:["#2c62ad","#fff"],c:["#fdfdfb","#1d1a16"],d:["#f0c04a","#1d1a16"],e:["#3a3430","#fff"],X:["#7b3f98","#fff"],Y:["#1f7f6d","#fff"],V:["#7b3f98","#fff"]};
 const JOB=["참봉","정자","봉사","저작","직장","박사","현감","좌랑","판관","정랑","첨정","장령","집의","도승지","참판","판서","좌찬성","영의정"];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -345,15 +362,14 @@ const SF={tok:()=>tone(900,0,.07,.25,"triangle",500),drum:()=>tone(150,0,.22,.5,
   fan:()=>[392,440,523,587,784,784].forEach((f,i)=>tone(f,i*.14,i>3?.7:.2,.18,"triangle"))};
 function sfx(n){if(son&&AC?.state==="running")try{SF[n]()}catch{}}
 
-$("pose").innerHTML=`<ellipse cx="260" cy="172" rx="250" ry="9" fill="#142d55"/>`+[["e",6,96],["d",98,96],["c",98,50],["b",240,96],["a",240,50],["Y",400,96]].map(([k,x,y])=>`<g transform="translate(${x} ${y})">${art(k)}</g>`).join("");
+$("pose").innerHTML=`<ellipse cx="260" cy="172" rx="250" ry="9" fill="#142d55"/>`+[["e",6,96],["d",98,96],["c",98,50],["X",196,96],["b",292,96],["a",292,50],["Y",400,96]].map(([k,x,y])=>`<g transform="translate(${x} ${y})">${art(k)}</g>`).join("");
 
 /* 산길: 네 칸씩 세 굽이. 좌표는 판 크기에 맞춰 계산한다 */
 const cellAt=[],P0=[];let CW=90,PH=138,C=6;
-for(let p=0;p<N;p++){const e=document.createElement("button");e.className="cell"+(p===N-1?" goal":p===G1||p===G2?" gt":"");e.tabIndex=-1;
-  e.innerHTML=`<svg class="disc" viewBox="0 0 100 44" aria-hidden="true"><ellipse cx="50" cy="29" rx="48" ry="15" fill="#0003"/><path d="M4 16v9q8 14 46 14t46-14v-9z" fill="${p===N-1?"#8d2117":"#8b8371"}"/><path d="M62 38q28-3 34-13v-9H74z" fill="#0002"/><ellipse cx="50" cy="16" rx="46" ry="14" fill="${p===N-1?"#d8402f":"#ece5d3"}" stroke="${p===N-1?"#f0c04a":"#fffaf0"}" stroke-width="2.5"/>${p===N-1?`<ellipse cx="50" cy="16" rx="34" ry="9" fill="none" stroke="#f0c04a" stroke-width="2"/>`:`<path d="M20 12q12-5 22-3M60 22q12 0 18-4" stroke="#c9bfa6" stroke-width="2" fill="none"/>`}</svg><span class="lab"><b>${p===N-1?"삼정승":JOB[p]}</b> <small>${RANK[p]}</small>${p===G1?"<i>1냥</i>":p===G2?"<i>2냥</i>":""}</span>`;
-  e.onclick=()=>{if(mine()&&S.step==="osa"&&spots(S).includes(p))act({t:"osa",p})};$("board").append(e);cellAt[p]=e}
-const pcs={};for(const k of OFF+"Y"){const d=document.createElement("div");d.className="pc";d.innerHTML=`<svg viewBox="0 0 80 76">${art(k)}</svg>`;$("board").append(d);pcs[k]=d}
-pcs.Y.style.display="none";
+for(let p=0;p<N;p++){const e=document.createElement("button");e.className="cell"+(p===N-1?" goal":"");e.tabIndex=-1;
+  e.innerHTML=`<svg class="disc" viewBox="0 0 100 44" aria-hidden="true"><ellipse cx="50" cy="29" rx="48" ry="15" fill="#0003"/><path d="M4 16v9q8 14 46 14t46-14v-9z" fill="${p===N-1?"#8d2117":"#8b8371"}"/><path d="M62 38q28-3 34-13v-9H74z" fill="#0002"/><ellipse cx="50" cy="16" rx="46" ry="14" fill="${p===N-1?"#d8402f":"#ece5d3"}" stroke="${p===N-1?"#f0c04a":"#fffaf0"}" stroke-width="2.5"/>${p===N-1?`<ellipse cx="50" cy="16" rx="34" ry="9" fill="none" stroke="#f0c04a" stroke-width="2"/>`:`<path d="M20 12q12-5 22-3M60 22q12 0 18-4" stroke="#c9bfa6" stroke-width="2" fill="none"/>`}</svg><span class="lab"><b>${JOB[p]}</b> <small>${RANK[p]}</small></span>`;
+  e.onclick=()=>{if(tileD&&mine()&&canTile(S,p)){const d=tileD;tileD=0;act({t:"tile",p,d})}};$("board").append(e);cellAt[p]=e}
+const pcs={};for(const k of OFF+"XY"){const d=document.createElement("div");d.className="pc";d.innerHTML=`<svg viewBox="0 0 80 76">${art(k)}</svg>`;$("board").append(d);pcs[k]=d}
 function layout(){
   const B=$("board"),W=B.clientWidth;if(!W)return;
   C=W<560?5:6;const nr=Math.ceil(N/C),mg=C===5?.1:.085;CW=W*(1-2*mg)/(C-1)*.98;PH=C===5?Math.max(116,W*.33):Math.max(138,Math.min(200,W*.232));
@@ -378,12 +394,11 @@ function layout(){
 }
 function spot(b,p,i,n){const w=Math.min(CW*.9,112),h=w*.95,up=p+1<N?Math.min(...P0.filter((q,j)=>j>p&&Math.abs(q[0]-P0[p][0])<9).map(q=>P0[p][1]-q[1]),P0[p][1]-24):210,
   hi=Math.floor(p/C)===Math.floor((N-1)/C),gap=n>1?Math.min(h*.6,Math.max(hi?0:h*.4,(up-h+22)/(n-1))):0;return[w,h,P0[p][0]-w/2,P0[p][1]-h+5-i*gap]}
-const vis=(b,j)=>b.map((s,p)=>p===N-1?s+[...j].reverse().join(""):s);
 function place(b,hop,land){
   if(!P0.length)layout();if(!P0.length)return;
   b.forEach((s,p)=>[...s].forEach((k,i)=>{const d=pcs[k],[w,h,x,y]=spot(b,p,i,s.length);d.style.width=w+"px";d.style.height=h+"px";d.style.zIndex=10+i+(3-Math.floor(p/C))*4;d.style.transform=`translate(${x}px,${y}px)`;
     if(hop?.includes(k)||land?.includes(k)){const c=hop?.includes(k)?"hop":"land";d.classList.remove("hop","land");void d.offsetWidth;d.classList.add(c)}}));
-  const l=[...b].reverse().find(s=>s).at(-1),p=find(b,l),[w,h,x,y]=spot(b,p,b[p].indexOf(l),b[p].length);$("ld").style.transform=`translate(${Math.min(x+w-14,$("board").clientWidth-46)}px,${y-4}px)`}
+  const l=rank(b)[0],p=find(b,l),[w,h,x,y]=spot(b,p,b[p].indexOf(l),b[p].length);$("ld").style.transform=`translate(${Math.min(x+w-14,$("board").clientWidth-46)}px,${y-4}px)`}
 function bubble(k,t){const d=pcs[k],B=$("board"),e=document.createElement("div"),m=/translate\(([-\d.]+)px,\s*([-\d.]+)px/.exec(d.style.transform)||[0,0,0];e.className="say";e.textContent=t;B.append(e);
   const w=e.offsetWidth;e.style.left=Math.max(4,Math.min(B.clientWidth-w-6,+m[1]+d.offsetWidth/2-w/2))+"px";e.style.top=Math.max(54,+m[2]-32)+"px";setTimeout(()=>e.remove(),1700)}
 function shout(i,t){const c=$("ppl").children[i];if(!c)return;c.querySelector(".say")?.remove();const e=document.createElement("div");e.className="say";e.style.cssText="left:4px;top:-20px";e.textContent=t;c.append(e);setTimeout(()=>e.remove(),1700)}
@@ -391,12 +406,12 @@ const rodSvg=n=>{let s=`<svg class="rod" viewBox="0 0 220 60"><path d="M6 30L24 
 const BAG=`<svg class="bag shk" viewBox="0 0 120 130"><path d="M36 38Q4 70 14 104q8 22 46 22t46-22q10-34-22-66z" fill="#cf3a2b" stroke="#10131a" stroke-width="4"/><path d="M84 38q32 32 22 66-8 22-36 22 24-34 6-88z" fill="#0003"/><path d="M30 14q30-14 60 0L82 38H38z" fill="#e2503f" stroke="#10131a" stroke-width="4"/><path d="M32 38h56" stroke="#f0c04a" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="82" r="20" fill="#f0c04a"/><text x="60" y="91" text-anchor="middle" font-size="25" font-family="Song Myung,serif" fill="#1d1a16">牌</text></svg>`;
 
 /* 세션 */
-let S=null,mode="",code="",room=null,host=false,peek=false,idle=0,idT=0,busy=false,sending=false,queue=[],key="",subs=[],seats=[],botT=0,dbp=null,gen=0;
+let S=null,mode="",code="",room=null,host=false,tileD=0,tab="tk",idle=0,idT=0,busy=false,sending=false,queue=[],key="",subs=[],seats=[],botT=0,dbp=null,gen=0;
 let me=LS.get("jul-id");if(!me){me="u"+Math.random().toString(36).slice(2,10);LS.set("jul-id",me)}
 $("nm").value=LS.get("jul-name")||"";
 const show=i=>{for(const x of["home","lobby","play"])$(x).hidden=x!==i;if(i==="play")layout()};
 const mine=()=>S&&!S.over&&!busy&&!sending&&!S.ps[S.turn].bot&&(mode==="local"||S.ps[S.turn].id===me);
-const save=()=>LS.set("jul-game4",mode?{mode,code,host,S:mode==="local"?S:null}:null);
+const save=()=>LS.set("jul-game3",mode?{mode,code,host,S:mode==="local"?S:null}:null);
 
 async function act(a){
   if(busy||sending)return;const M=apply(S,a);if(!M)return;
@@ -405,83 +420,88 @@ async function act(a){
   try{const now=(await room.get()).data();if(now?.S&&now.S.g===S.g&&now.S.v===S.v){await room.update({S:M});push(M)}else if(now?.S)push(now.S)}
   catch(e){$("cap").textContent="저장하지 못했습니다. "+why(e)}
   sending=false;if(!busy){panel();bots()}}
-function push(M){if(M.r!==4)return;const k=M.g+":"+M.v,z=queue.at(-1)||S;if(key===k||(z&&z.g===M.g&&M.v<=z.v))return;key=k;queue.push(M);if(!busy)pump()}
+function push(M){if(M.r!==3)return;const k=M.g+":"+M.v,z=queue.at(-1)||S;if(key===k||(z&&z.g===M.g&&M.v<=z.v))return;key=k;queue.push(M);if(!busy)pump()}
 
 /* 연출 */
 const stage=h=>{$("stage").innerHTML=h;$("stage").hidden=!h};
 const tap=ms=>new Promise(r=>{const f=()=>{clearTimeout(t);$("stage").onclick=null;r()},t=setTimeout(f,ms);$("stage").onclick=f});
 const shake=()=>{const b=$("board");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")};
-const fans=u=>S.ps.forEach((p,i)=>{if(p.bot&&u.some(k=>S.line[k].includes(i))&&Math.random()<.7)setTimeout(()=>shout(i,one(["얼쑤!","그렇지!","가즈아!"])),R(300))});
+const fans=(u,up)=>S.ps.forEach((p,i)=>{if(p.bot&&Math.random()<.75){const x=p.t.some(([k])=>u.includes(k));if(x)setTimeout(()=>shout(i,up?one(["얼쑤!","그렇지!","가즈아!"]):one(["아이고!","사기요!","내 돈!"])),R(300))}});
 async function scene(M,g){
-  let j=S.jung,cur=vis(S.b,j);const dead=()=>g!==gen;
-  if(M.last.t==="pick"){stage(`<div class="big">${face(M.last.k)}</div><div class="txt">${K[M.last.k][0]} 천거!</div>`);sfx("drum");await wait(620);if(dead())return}
+  let cur=[...S.b];const dead=()=>g!==gen;
   for(const f of M.last.fr){
-    if(f.e==="roll"){stage(rodSvg(3).replace('"rod"','"rod spin"'));sfx("roll");await wait(560);if(dead())return;
-      stage(rodSvg(f.r)+`<div class="txt">${["","","1칸","2칸","3칸!","2칸"][f.r]||"1이다…"}${f.ag?", 한 번 더!":""}</div>`);sfx(f.r===1?"down":f.ag?"again":"slam");if(f.r===4)shake();await wait(f.ag?850:650);if(f.r!==1)stage("")}
-    else if(f.e==="osa"){stage(`<div class="big">${face("Y")}</div><div class="txt">어사 출두!</div>`);sfx("gong");shake();await wait(1150);stage("")}
-    else if(f.e==="mv"){const u=[...f.u],to=vis(f.b,j),rest=cur.map(x=>[...x].filter(k=>!u.includes(k)).join(""));
-      if(f.say)setTimeout(()=>{if(!dead())bubble(...f.say)},150);
-      for(let q=f.f+1;q<=f.t;q++){place(q===f.t?to:rest.map((x,i)=>i===q?x+f.u:x),u);sfx("tok");await wait(240);if(dead())return}
-      cur=to;place(cur,null,u);sfx("drum");fans(u);await wait(380)}
-    else if(f.e==="jung"){j+=f.k;sfx("fan");shake();stage(`<div class="big">${face(f.k)}</div><div class="txt">${JUNG[f.j]}!</div><div class="tal">${K[f.k][0]} 출신</div>`);await tap(1700);stage("")}
-    else if(f.e==="pay"){bubble(f.k,f.why+"!");if(f.got.some(x=>x)){sfx("coin");f.got.forEach((x,i)=>x&&shout(i,"+"+x+"냥!"))}await wait(950)}
-    else if(f.e==="set"){cur=vis(f.b,j);place(cur)}
-    else if(f.e==="hit"){const Y=pcs.Y;Y.style.display="";Y.style.transition="none";const v=cur.map((x,i)=>i===f.p?x+"Y":x);place(v);void Y.offsetWidth;Y.style.transition="";Y.classList.add("land");sfx("gong");shake();bubble("Y","암행어사 출두요!");await wait(1000);if(dead())return;
-      Y.style.display="none";pcs[f.k].classList.add("sad");cur=vis(f.b,j);place(cur,[f.k]);bubble(f.k,one(["아이고, 내 벼슬","억울하옵니다!","나는 왜?!"]));sfx("down");await wait(1000);for(const k in pcs)pcs[k].classList.remove("sad")}
+    if(f.e==="bag"){stage(BAG);sfx("drum");await wait(260);sfx("drum");await wait(260);if(dead())return;
+      stage(`<div class="big">${face(f.k)}</div><div class="txt">${K[f.k][0]}!</div>`);sfx(isOff(f.k)?"slam":"gong");if(!isOff(f.k))shake();await wait(isOff(f.k)?700:950)}
+    else if(f.e==="roll"){stage(rodSvg(3).replace('"rod"','"rod spin"'));sfx("roll");await wait(560);if(dead())return;
+      const off=isOff(f.k),t=(!f.n?"제자리!":!off?-f.n+"칸 아래로":f.n<0?"좌천!":f.n+"칸"+(f.n>2?"!":""))+(f.ag?", 한 번 더!":"");
+      stage(rodSvg(f.r)+(f.sp?`<div class="tal">특기 ${TAL[f.k][0]}!</div>`:f.k==="e"&&f.r===3&&f.n===1?`<div class="tal" style="background:var(--deep)">힘이 부친다</div>`:"")+`<div class="txt">${t}</div>`);sfx(f.sp?"fan":f.ag?"again":f.n<0&&off?"down":"slam");if(f.r===4||f.sp)shake();await wait(f.sp?1150:f.ag?850:650);stage("")}
+    else if(f.e==="mv"){
+      const s=Math.sign(f.t-f.f);if(f.say)setTimeout(()=>{if(!dead())bubble(...f.say)},150);
+      const rest=cur.map(x=>[...x].filter(k=>!f.u.includes(k)).join(""));
+      for(let q=f.f+s;s&&q!==f.t+s;q+=s){for(const k of f.u)pcs[k].classList.toggle("sad",s<0);const v=q===f.t?f.b:rest.map((x,i)=>i===q?x+f.u:x);place(v,f.u);sfx("tok");await wait(250);if(dead())return}
+      cur=[...f.b];place(cur,null,cur[f.t]);sfx("drum");fans(f.u,s>0);await wait(s<0?620:420);for(const k in pcs)pcs[k].classList.remove("sad")}
+    else if(f.e==="tile"){bubble(...f.say);sfx("coin");shout(f.p,"1냥 벌었다!");await wait(800)}
+    else if(f.e==="hit"){sfx("gong");shake();bubble(...f.say);await wait(850)}
+    else{if(f.b){cur=[...f.b];place(cur)}bubble(...f.say);sfx("down");await wait(800)}
     if(dead())return}
 }
 async function pump(){
-  busy=true;peek=false;const g=gen;
+  busy=true;const g=gen;
   while(queue.length){
-    const M=queue.shift(),L=M.last,fresh=!S||S.g!==M.g||M.v>S.v+3||$("play").hidden;clearTimeout(botT);
+    const M=queue.shift(),L=M.last,fresh=!S||S.g!==M.g||M.v>S.v+3||$("play").hidden;tileD=0;clearTimeout(botT);
     if($("play").hidden)show("play");if($("over").open&&!M.over)$("over").close();
-    $("cap").textContent=!fresh&&L.t!=="line"?M.ps[L.by].name+(L.t==="osa"?": 어사를 보냅니다":": "+K[L.k][0]+"에게 겁니다").replace("에게 겁니다","을(를) 천거합니다").replace(/(문과|무과)을\(를\)/,"$1를").replace("을(를)","을"):L.cap;
-    if(!fresh){busy=true;panel();
-      if(L.t==="line"){sfx("coin");shout(L.by,K[L.k][0]+"에게 줄!");bubble(L.k,one(["어서 오시게","잘 부탁하네","줄 서시오!"]))}
-      else{if(L.t==="pick")shout(L.by,one(["나와라!","제발!","이 사람이오!"]));await scene(M,g);if(g!==gen)return}
-      if(L.season){stage(`<div class="txt">새 인사철</div><div class="tal">모두 녹봉 1냥</div>`);sfx("gong");await tap(1100);if(g!==gen)return}}
-    stage("");$("cap").textContent=L.cap;pcs.Y.style.display="none";S=M;place(vis(M.b,M.jung));draw_();if(!fresh&&L.t==="line")await wait(650);if(g!==gen)return}
-  busy=false;save();idle=Date.now();clearTimeout(idT);if(mode==="net")idT=setTimeout(panel,40500);draw_();place(vis(S.b,S.jung));if(S.over)ending();else{if(mine())sfx("again");bots()}}
+    $("cap").textContent=!fresh&&L.t==="draw"?M.ps[L.by].name+": 호패를 뽑습니다":L.cap;
+    if(!fresh){panel();
+      if(L.t==="draw"){shout(L.by,one(["뽑는다!","나와라!","제발!"]));await scene(M,g);if(g!==gen)return}
+      else{sfx(L.t==="tile"?"slam":"coin");shout(L.by,L.t==="tk"?K[L.k][0]+"!":L.t==="tile"?"상소요!":"난 정했소")}
+      if(L.res){const r=L.res;S=M;place(M.b);await wait(300);if(g!==gen)return;sfx("gong");stage(`<div class="txt" style="font-size:34px">${r.leg}차 고과 1등</div><div class="big">${face(r.r[0])}</div><div class="txt">${K[r.r[0]][0]}!</div><div class="res">${M.ps.map((p,i)=>`<div style="animation-delay:${.4+i*.18}s"><span>${esc(p.name)}</span><span class="${r.got[i]<0?"minus":"plus"}">${r.got[i]>0?"+":""}${+r.got[i]}냥</span></div>`).join("")}</div>`);await tap(3600);if(g!==gen)return}
+    }
+    stage("");$("cap").textContent=L.cap;S=M;place(M.b);draw_();if(!fresh&&L.t!=="draw")await wait(450);if(g!==gen)return}
+  busy=false;save();idle=Date.now();clearTimeout(idT);if(mode==="net")idT=setTimeout(panel,40500);draw_();place(S.b);if(S.over)ending();else{if(mine())sfx("again");bots()}}
 function bots(){clearTimeout(botT);if(!S||S.over||busy||sending||!S.ps[S.turn].bot||!(mode==="local"||host))return;botT=setTimeout(()=>act(think(S)),500)}
 
 /* 화면 */
-const tok=i=>`<i class="tok" style="background:${PC[i]}" title="${esc(S.ps[i].name)}">${esc([...S.ps[i].name][0])}</i>`;
-const viewer=()=>mode==="net"?S.ps.findIndex(p=>p.id===me):S.ps.filter(p=>!p.bot).length===1?S.ps.findIndex(p=>!p.bot):-1;
+const chip=k=>`style="background:${COL[k][0]};color:${COL[k][1]}"`;
 function draw_(){
-  $("leg").textContent="인사철 "+S.season+(mode==="net"?" 방 "+code:"");
+  $("leg").textContent=S.leg+"차 고과"+(mode==="net"?" 방 "+code:"");
+  document.querySelectorAll(".tile").forEach(e=>e.remove());
+  for(const p in S.tiles){const t=S.tiles[p],e=document.createElement("div");e.className="tile"+(t.d<0?" d":"");e.textContent=(t.d>0?"천거 ":"탄핵 ")+S.ps[t.p].name;cellAt[p]?.append(e)}
   const keep=[...$("ppl").children].map(c=>c.querySelector(".say"));
-  $("ppl").className=S.ps.length===4?"q":"";
-  $("ppl").innerHTML=S.ps.map((p,i)=>`<div class="pl${i===S.turn&&!S.over?" on":""}">${tok(i)} ${esc(p.name)}${p.id===me&&mode==="net"?" (나)":""}<strong>${+p.m}냥</strong></div>`).join("");
+  $("ppl").className=S.ps.length===4?"q":"";$("ppl").innerHTML=S.ps.map((p,i)=>`<div class="pl${i===S.turn&&!S.over?" on":""}">${esc(p.name)}${p.id===me&&mode==="net"?" (나)":""}<strong>${+p.m}냥</strong><div class="tk">${p.t.map(([k,v])=>`<i class="tf" ${chip(k)}>${face(k)}${+v}</i>`).join("")}${p.f?`<i>최종 ${p.f.length}</i>`:""}</div></div>`).join("");
   keep.forEach((e,i)=>e&&$("ppl").children[i]?.append(e));
   $("log").innerHTML=S.log.map(x=>`<li>${esc(x)}</li>`).join("");panel()}
-function secret(){const v=viewer(),i=v>=0?v:mode==="local"&&!S.ps[S.turn].bot?S.turn:-1;if(i<0)return"";const k=S.ps[i].pat;
-  return v>=0||peek?`<div class="sec">${face(k)}<span>몰래 미는 관리<b>${K[k][0]}</b></span>${v<0?`<button id="pk">가리기</button>`:""}</div>`:`<button id="pk">${esc(S.ps[i].name)}만 보세요: 몰래 미는 관리 확인</button>`}
+const bagRow=()=>`<div id="bag">${[...OFF,"V"].map(k=>`<span class="hp${S.out.includes(k)?" out":""}" ${chip(k)} title="${k==="V"?"변고":K[k][0]}">${k==="V"?"변":face(k)}</span>`).join("")}<span>${5-S.out.length}개 더 나오면 고과</span></div>`;
 function panel(){
-  if(!S)return;const P=S.ps[S.turn],on=mine(),osa=on&&S.step==="osa",A=$("act"),sp=osa?spots(S):[];
-  for(let p=0;p<N;p++){const c=sp.includes(p);cellAt[p].classList.toggle("can",c);cellAt[p].tabIndex=c?0:-1}
+  if(!S)return;const P=S.ps[S.turn],on=mine(),A=$("act");
+  for(let p=0;p<N;p++){const c=on&&tileD&&canTile(S,p);cellAt[p].classList.toggle("can",!!c);cellAt[p].tabIndex=c?0:-1}
   if(S.over){A.innerHTML=`<h2>끝났습니다</h2><button class="main" id="res">결과 보기</button>`;$("res").onclick=ending;return}
-  const stuck=!on&&mode==="net"&&!busy&&!sending&&viewer()>=0&&(!P.bot||!host)&&Date.now()-idle>4e4;
-  if(osa)A.innerHTML=`<h2>어사 출두!</h2><p>누구를 좌천시킬까요? 각 칸의 맨 위 관리만 고를 수 있습니다.</p>${secret()}<div class="rows">${sp.map(p=>{const k=S.b[p].at(-1);return`<button class="osa" data-p="${p}">${face(k)}<span>${K[k][0]}<small>${p===[0,G1,G2][S.gate[k]]?RANK[p]+" 맨 밑으로":RANK[p]+"에서 "+RANK[[0,G1,G2][S.gate[k]]]+"으로"}</small></span></button>`}).join("")}</div>`;
-  else A.innerHTML=`<h2>${busy?"두근두근":on?(mode==="net"?"내 차례!":esc(P.name)+" 차례!"):esc(P.name)+" 차례"}</h2>${secret()}
-  ${on?`<p>${S.stood?"줄을 섰습니다. 이제 천거할 관리를 고르세요.":"<b>줄 서기</b>는 건너뛰어도 됩니다. <b>천거</b>를 누르면 윤목을 굴립니다."}</p>`:""}
-  <div class="rows">${[...OFF].map(k=>{const j=S.jung.indexOf(k),L=S.line[k];return`<div class="row1${S.used.includes(k)&&j<0?" used":""}">${face(k)}<span>${K[k][0]}<span class="ln">${L.map(tok).join("")||"<small>줄 없음</small>"}</span></span>${j>=0?`<em>${JUNG[j]||"정1품"}</em>`:`<button data-l="${k}" ${on&&canLine(S,k)?"":"disabled"}>${S.gate[k]>1?"줄 마감":L.length>=SLOT?"줄 참":"줄 "+price(S,k)+"냥"}</button><button class="main" data-k="${k}" ${on&&canPick(S,k)?"":"disabled"}>${S.used.includes(k)?"다음에":"천거"}</button>`}</div>`}).join("")}</div>
-  ${stuck?`<button id="sub">자리를 비웠나요? 컴퓨터가 대신 두기</button>`:""}`;
-  if(stuck)$("sub").onclick=()=>act(think(S));
-  if($("pk"))$("pk").onclick=()=>{peek=!peek;panel()};
-  A.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>act({t:"line",k:b.dataset.l}));
-  A.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>act({t:"osa",p:+b.dataset.p}));
-  A.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const q=$("board").getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)$("board").scrollIntoView({block:"start",behavior:"smooth"});act({t:"pick",k:b.dataset.k})})}
+  if(!on){const stuck=mode==="net"&&!busy&&!sending&&S.ps.some(p=>p.id===me)&&(!P.bot||!host)&&Date.now()-idle>4e4;
+    A.innerHTML=`<h2>${busy?"두근두근":esc(P.name)+" 차례"}</h2>${bagRow()}${stuck?`<button id="sub">자리를 비웠나요? 컴퓨터가 대신 두기</button>`:""}`;
+    if(stuck)$("sub").onclick=()=>act(think(S));return}
+  const tk=tab==="tk";
+  A.innerHTML=`<h2>${mode==="net"?"내 차례!":esc(P.name)+" 차례!"}</h2>
+  <button class="main" id="dr">호패 뽑기!<small>말을 움직이고 1냥 받기</small></button>${bagRow()}
+  <div><div class="seg">${[["tk","이번 고과"],["1","영의정"],["0","꼴찌"]].map(([v,t])=>`<button data-tab="${v}" aria-pressed="${tab===v}">${t}</button>`).join("")}</div>
+  <div class="five">${[...OFF].map(k=>{const no=tk?!S.tk[k].length:P.f.includes(k);return`<button data-k="${k}" ${no?"disabled":""}>${face(k)}${K[k][0]}<b>${tk?(S.tk[k].length?S.tk[k][0]+"냥":"없음"):P.f.includes(k)?"걸었음":"걸기"}</b>${S.sp?`<em>${TAL[k][2]}</em>`:""}</button>`}).join("")}</div>
+  <p>${tk?"이번 고과에 1등 할 관리에게 겁니다. 2등이면 1냥, 빗나가면 1냥을 잃습니다. 고과를 선두로 시작한 관리는 3냥부터입니다.":`게임이 끝날 때 ${tab==="1"?"1등":"꼴찌"}일 관리에게 몰래 겁니다. 빨리 맞힐수록 최대 8냥.`}</p></div>
+  <div><div class="two"><button data-d="1" aria-pressed="${tileD===1}" ${P.u?"disabled":""}>천거 상소 (+1칸)</button><button data-d="-1" aria-pressed="${tileD===-1}" ${P.u?"disabled":""}>탄핵 상소 (-1칸)</button></div>${P.u?"<p>이번 고과에는 이미 상소를 올렸습니다.</p>":tileD?"<p>산길에서 점선으로 표시된 곳을 고르세요.</p>":""}</div>`;
+  $("dr").onclick=()=>{const q=$("board").getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)$("board").scrollIntoView({block:"start",behavior:"smooth"});act({t:"draw"})};
+  A.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;panel()});
+  A.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>act(tk?{t:"tk",k:b.dataset.k}:{t:"fin",w:+tab,k:b.dataset.k}));
+  A.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;tileD=tileD===d?0:d;panel();if(tileD)$("board").scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function ending(){
   if($("over").open)return;sfx("fan");
-  const o=[...S.ps].sort((a,b)=>b.m-a.m);let n=0;const dl=()=>`style="animation-delay:${.7+n++*.45}s"`;
-  $("ob").innerHTML=`<h2 style="text-align:center">${K[S.jung[0]][0]} 출신, 영의정에 오르다!</h2><svg viewBox="-4 -14 90 92" width="150" style="display:block;margin:auto">${art(S.jung[0])}</svg>
-  <h3>누가 누구를 밀었나</h3>${S.fin.map(([k,q,b],i)=>`<div class="rk lt" ${dl()}><span class="fw">${face(k)}${esc(S.ps[i].name)}: ${K[k][0]} (${+q+1}등)</span><span class="${b?"plus":""}">${b?"+"+ +b:0}냥</span></div>`).join("")}
+  const r=rank(S.b),o=[...S.ps].sort((a,b)=>b.m-a.m);let n=0;const dl=()=>`style="animation-delay:${.7+n++*.45}s"`;
+  const rows=l=>S.fin[l].map(([p,k,g])=>`<div class="rk lt" ${dl()}><span>${esc(S.ps[p].name)}: ${K[k][0]}</span><span class="${g<0?"minus":"plus"}">${g>0?"+":""}${+g}냥</span></div>`).join("")||"<p>건 사람이 없습니다.</p>";
+  $("ob").innerHTML=`<h2 style="text-align:center">${K[r[0]][0]} 출신, 영의정에 오르다!</h2><svg viewBox="-4 -14 90 92" width="150" style="display:block;margin:auto">${art(r[0])}</svg>
+  <h3>영의정에 건 사람</h3>${rows("win")}<h3>꼴찌 ${K[r[4]][0]}에게는 사약이</h3>${rows("lose")}
   <div class="lt" ${dl()}><h2 style="margin-top:18px">${o.filter(p=>p.m===o[0].m).map(p=>esc(p.name)).join(", ")} 승리!</h2>${o.map(p=>`<div class="rk"><span>${esc(p.name)}</span><span>${+p.m}냥</span></div>`).join("")}</div>
   ${mode==="local"||host?`<button class="main" id="again">한 판 더!</button> `:"<p>방장이 한 판 더를 누르면 이어집니다.</p>"}<button id="oc">판 보기</button>`;
   $("oc").onclick=()=>$("over").close();
-  if($("again"))$("again").onclick=async()=>{const M=newGame(S.ps,S.goal===1);if(mode==="net")try{await room.update({S:M})}catch(e){$("ob").append(why(e));return}$("over").close();push(M)};
+  if($("again"))$("again").onclick=async()=>{const M=newGame(S.ps,S.sp===true);if(mode==="net")try{await room.update({S:M})}catch(e){$("ob").append(why(e));return}$("over").close();push(M)};
   $("over").showModal();$("over").scrollTop=0}
 
+$("tl").innerHTML=[...OFF].map(k=>`<li>${face(k)}<span><b>${K[k][0]}</b>, ${TAL[k][0]}: ${TAL[k][1]}</span></li>`).join("");
 
 /* 추임새: 차례와 상관없이 누구나 */
 const CH=["얼쑤!","가즈아!","아이고!","사기요!","줄 서라!"];let chT=0;
@@ -556,12 +576,11 @@ $("go").onclick=async()=>{const ps=seats.slice(0,6).map(s=>({id:s.id,name:String
 document.querySelectorAll(".leave").forEach(b=>b.onclick=async()=>{const r=room,out=mode==="net"&&!S;reset();save();if($("over").open)$("over").close();show("home");if(out)try{await r.collection("seats").doc(me).delete()}catch{}});
 document.querySelectorAll(".rulesb").forEach(b=>b.onclick=()=>$("rules").showModal());$("rc").onclick=()=>$("rules").close();
 
-
-const ro=new ResizeObserver(()=>{if($("play").hidden)return;layout();if(S&&!busy)place(vis(S.b,S.jung))});ro.observe($("play"));
+const ro=new ResizeObserver(()=>{if($("play").hidden)return;layout();if(S&&!busy)place(S.b)});ro.observe($("play"));
 
 /* 이어하기 */
 const QR=new URLSearchParams(location.search).get("room")||"";if(/^\d{4}$/.test(QR)){$("code").value=QR;$("msg").textContent="이름을 적고 들어가기를 누르세요."}
-let G=LS.get("jul-game4");if(QR&&G?.code!==QR)G=null;
+let G=LS.get("jul-game3");if(QR&&G?.code!==QR)G=null;
 try{if(G?.mode==="local"&&G.S&&!G.S.over){mode="local";push(G.S)}else if(G?.mode==="net"&&G.code&&$("nm").value)enter(G.code)}catch{reset();show("home")}
 }
 </script>
