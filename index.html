@@ -122,6 +122,12 @@ g.no,.sad g.ok{display:none}.sad g.no{display:inline}
 .res{display:grid;gap:5px;width:min(88vw,340px);font-size:18px}
 .res div{display:flex;justify-content:space-between;background:var(--deep);border-radius:8px;padding:5px 14px;animation:slam .3s both}
 .plus{color:var(--gold)}.minus{color:#ff9d8f}
+#guide{position:fixed;z-index:80;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:var(--paper);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px #0008}
+#guide h2{font-size:25px;margin-bottom:6px}#guide ul{margin:0;padding-left:18px}
+.gb{display:flex;gap:8px;margin-top:10px}.gb .main{flex:1;font:400 21px/1.1 "Song Myung",serif;min-height:50px}#gs{background:none;color:#5d5140}
+.intro #act,.intro #cheer,.intro details{visibility:hidden}.intro .cols{padding-bottom:340px}
+.cast{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;max-width:560px}.cast div{width:clamp(92px,17%,108px)}.cast b{display:block;font:400 20px/1.2 "Song Myung",serif;color:var(--gold)}.cast small{display:block;font-size:14px;line-height:1.25}
+.qz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}.qz button{padding:4px 0;border:2px solid var(--ink);background:#fff;font-size:14px;line-height:1.2}.qz svg{display:block;width:90%;margin:auto}
 #ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin-top:10px}
 @media(max-width:480px){#ppl.q{grid-template-columns:1fr 1fr}}
 .pl{position:relative;background:var(--deep);border-radius:10px;padding:7px 10px;line-height:1.3}
@@ -138,7 +144,7 @@ g.no,.sad g.ok{display:none}.sad g.no{display:inline}
 .hp.out{opacity:.2}
 #act{background:var(--paper);color:var(--ink);border-radius:14px;padding:14px;display:grid;gap:12px}
 #act h2{font-size:26px}
-#dr{font:400 27px/1.1 "Song Myung",serif;min-height:70px;width:100%;border-radius:14px;box-shadow:0 6px 0 #8d2117}
+#dr{scroll-margin-bottom:70px;font:400 27px/1.1 "Song Myung",serif;min-height:70px;width:100%;border-radius:14px;box-shadow:0 6px 0 #8d2117}
 #dr:active{transform:translateY(5px);box-shadow:0 1px 0 #8d2117}#dr small{display:block;font:15px/1.4 "Gowun Dodum",sans-serif}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .seg button{border-radius:0;padding:6px 2px;box-shadow:none}.seg button[aria-pressed=true],.two button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -170,6 +176,7 @@ details{margin-top:10px;color:#d5dff0;font-size:14px}summary{min-height:44px;dis
       <details><summary>지난 일 보기</summary><ul id="log"></ul></details>
     </div>
   </div>
+<div id="guide" role="dialog" aria-label="게임 준비" hidden></div>
 </main>
 
 <style>
@@ -398,7 +405,7 @@ function place(b,hop,land){
   if(!P0.length)layout();if(!P0.length)return;
   b.forEach((s,p)=>[...s].forEach((k,i)=>{const d=pcs[k],[w,h,x,y]=spot(b,p,i,s.length);d.style.width=w+"px";d.style.height=h+"px";d.style.zIndex=10+i+(3-Math.floor(p/C))*4;d.style.transform=`translate(${x}px,${y}px)`;
     if(hop?.includes(k)||land?.includes(k)){const c=hop?.includes(k)?"hop":"land";d.classList.remove("hop","land");void d.offsetWidth;d.classList.add(c)}}));
-  const l=rank(b)[0],p=find(b,l),[w,h,x,y]=spot(b,p,b[p].indexOf(l),b[p].length);$("ld").style.transform=`translate(${Math.min(x+w-14,$("board").clientWidth-46)}px,${y-4}px)`}
+  const l=rank(b)[0];if(!l)return;const p=find(b,l),[w,h,x,y]=spot(b,p,b[p].indexOf(l),b[p].length);$("ld").style.transform=`translate(${Math.min(x+w-14,$("board").clientWidth-46)}px,${y-4}px)`}
 function bubble(k,t){const d=pcs[k],B=$("board"),e=document.createElement("div"),m=/translate\(([-\d.]+)px,\s*([-\d.]+)px/.exec(d.style.transform)||[0,0,0];e.className="say";e.textContent=t;B.append(e);
   const w=e.offsetWidth;e.style.left=Math.max(4,Math.min(B.clientWidth-w-6,+m[1]+d.offsetWidth/2-w/2))+"px";e.style.top=Math.max(54,+m[2]-32)+"px";setTimeout(()=>e.remove(),1700)}
 function shout(i,t){const c=$("ppl").children[i];if(!c)return;c.querySelector(".say")?.remove();const e=document.createElement("div");e.className="say";e.style.cssText="left:4px;top:-20px";e.textContent=t;c.append(e);setTimeout(()=>e.remove(),1700)}
@@ -445,6 +452,34 @@ async function scene(M,g){
     else{if(f.b){cur=[...f.b];place(cur)}bubble(...f.say);sfx("down");await wait(800)}
     if(dead())return}
 }
+/* 도입: 이야기, 그리고 직접 해보는 세팅 세 단계. 언제든 건너뛸 수 있다 */
+const guide=(ti,h,btn)=>new Promise(res=>{const d=$("guide");d.innerHTML=`<h2>${ti}</h2><div id="gt">${h}</div><div class="gb">${btn?`<button class="main" id="gn">${btn}</button>`:""}<button id="gs">건너뛰기</button></div>`;d.hidden=false;const B=$("board");B.style.scrollMarginBottom=d.offsetHeight+22+"px";B.scrollIntoView({block:"end"});
+  $("gs").onclick=()=>res("skip");if(btn){$("gn").onclick=()=>res("ok");$("gn").focus({preventScroll:true})}
+  d.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>res(b.dataset.q))});
+function introEnd(){$("guide").hidden=true;$("play").classList.remove("intro");for(const k in pcs)pcs[k].style.visibility="";$("ld").style.visibility=""}
+async function intro(M,g){
+  const dead=()=>g!==gen,b=Array(N).fill(""),hid=(k,v)=>pcs[k].style.visibility=v?"hidden":"";
+  $("play").classList.add("intro");for(const k in pcs)hid(k,1);$("ld").style.visibility="hidden";$("cap").textContent="게임을 준비합니다";
+  const cast=(ks,f)=>`<div class="cast">${ks.map(k=>`<div>${face(k)}<b>${K[k][0]}</b>${f(k)}</div>`).join("")}</div>`;
+  const run=async()=>{
+    stage(cast([...OFF],k=>`<small>${{a:"글 잘하는 모범생",b:"힘센 장사",c:"숨어 살던 선비",d:"집안 덕 보는 도련님",e:"한 방을 노리는 병졸"}[k]}</small>`));
+    if(await guide("다섯 관리가 영의정을 노립니다","당신은 이들에게 <b>돈을 거는 사람</b>입니다. 누가 출세할지 잘 맞혀 가장 많이 벌면 이깁니다.","다음")==="skip")return;stage("");
+    const q=[];for(let i=0;i<5;i++)for(let p=0;p<3;p++)if(M.b[p][i])q.push([M.b[p][i],p]);
+    if(await guide("세팅 1. 출발 자리 정하기","주머니에서 호패를 뽑아 관리들을 세웁니다. 한번 눌러보세요.","호패 뽑기!")==="skip")return;
+    $("gt").textContent="누가 나올까요?";$("gn").disabled=true;
+    for(let i=0;i<q.length;i++){const[k,p]=q[i];
+      if(!i){stage(BAG);sfx("drum");await wait(300);sfx("drum");await wait(300);if(dead())return;stage(`<div class="big">${face(k)}</div><div class="txt">${K[k][0]}!</div>`);sfx("slam");await wait(1000);if(dead())return;stage("");$("gt").innerHTML="게임에서도 이렇게 <b>뽑힌 관리가 움직입니다.</b> 나머지도 세울게요."}
+      b[p]+=k;hid(k,0);place(b,null,k);sfx(i?"tok":"drum");await wait(i?480:1300);if(dead())return}
+    b[N-1]="XY";hid("X",0);hid("Y",0);place(b,null,"XY");sfx("gong");shake();bubble("X","같이 갑시다, 흐흐");
+    if(await guide("훼방꾼도 왔습니다","<b>간신</b>과 <b>암행어사</b>는 꼭대기에서 <b>거꾸로</b> 내려옵니다. 만나면 끌려 내려갈 수 있으니 조심하세요.","다음")==="skip")return;
+    const w=rank(M.b)[0],ask=t=>guide("세팅 2. 지금 1등은 누구일까요?",`${t}<div class="qz">${[...OFF].map(k=>`<button data-q="${k}" aria-label="${K[k][0]}">${face(k)}${K[k][0]}</button>`).join("")}</div>`);
+    let a=await ask("멀리 간 사람이 앞섭니다. 같은 칸이면 <b>위에 탄 사람</b>이 앞선 거예요.");
+    while(a!==w){if(a==="skip"||dead())return;sfx("down");a=await ask("아깝네요! 가장 멀리 간 칸에서 <b>맨 위</b>를 보세요.")}
+    $("ld").style.visibility="";sfx("fan");bubble(w,"내가 1등이오!");
+    if(await guide("맞아요, "+K[w][0]+"입니다!","아래 사람이 움직이면 <b>위에 탄 사람도 같이 갑니다.</b> 그래서 줄을 잘 타야 해요.","다음")==="skip")return;
+    if(await guide("세팅 3. 내 차례엔 하나만 고릅니다",`<ul><li><b>호패 뽑기</b>: 말을 움직이고 1냥을 받습니다. 잘 모르겠으면 이것!</li><li><b>이번 고과</b>: 곧 1등 할 사람에게 겁니다.</li><li><b>영의정, 꼴찌</b>: 마지막 결과에 몰래 겁니다.</li><li><b>상소</b>: 길에 천거나 탄핵을 놓아 앞이나 뒤로 보냅니다.</li></ul>`,"시작!")==="skip")return};
+  await run();if(dead())return;introEnd();scrollTo(0,0);LS.set("jul-intro",M.g);place(M.b);
+  stage(`<div class="txt">줄을 서시오!</div>`);sfx("gong");await tap(900);stage("")}
 async function pump(){
   busy=true;const g=gen;
   while(queue.length){
@@ -456,8 +491,9 @@ async function pump(){
       else{sfx(L.t==="tile"?"slam":"coin");shout(L.by,L.t==="tk"?K[L.k][0]+"!":L.t==="tile"?"상소요!":"난 정했소")}
       if(L.res){const r=L.res;S=M;place(M.b);await wait(300);if(g!==gen)return;sfx("gong");stage(`<div class="txt" style="font-size:34px">${r.leg}차 고과 1등</div><div class="big">${face(r.r[0])}</div><div class="txt">${K[r.r[0]][0]}!</div><div class="res">${M.ps.map((p,i)=>`<div style="animation-delay:${.4+i*.18}s"><span>${esc(p.name)}</span><span class="${r.got[i]<0?"minus":"plus"}">${r.got[i]>0?"+":""}${+r.got[i]}냥</span></div>`).join("")}</div>`);await tap(3600);if(g!==gen)return}
     }
+    if(!S&&M.v===0&&LS.get("jul-intro")!==M.g){S=M;draw_();await intro(M,g);if(g!==gen)return}
     stage("");$("cap").textContent=L.cap;S=M;place(M.b);draw_();if(!fresh&&L.t!=="draw")await wait(450);if(g!==gen)return}
-  busy=false;save();idle=Date.now();clearTimeout(idT);if(mode==="net")idT=setTimeout(panel,40500);draw_();place(S.b);if(S.over)ending();else{if(mine())sfx("again");bots()}}
+  busy=false;save();idle=Date.now();clearTimeout(idT);if(mode==="net")idT=setTimeout(panel,40500);draw_();place(S.b);if(S.over)ending();else{if(mine()){sfx("again");const d=$("dr");if(d&&d.getBoundingClientRect().bottom>innerHeight)d.scrollIntoView({block:"end",behavior:"smooth"})}bots()}}
 function bots(){clearTimeout(botT);if(!S||S.over||busy||sending||!S.ps[S.turn].bot||!(mode==="local"||host))return;botT=setTimeout(()=>act(think(S)),500)}
 
 /* 화면 */
@@ -480,7 +516,7 @@ function panel(){
     if(stuck)$("sub").onclick=()=>act(think(S));return}
   const tk=tab==="tk";
   A.innerHTML=`<h2>${mode==="net"?"내 차례!":esc(P.name)+" 차례!"}</h2>
-  <button class="main" id="dr">호패 뽑기!<small>말을 움직이고 1냥 받기</small></button>${bagRow()}
+  <button class="main" id="dr">호패 뽑기!<small>${S.v<S.ps.length?"처음이면 이것부터! 말을 움직이고 1냥 받기":"말을 움직이고 1냥 받기"}</small></button>${bagRow()}
   <div><div class="seg">${[["tk","이번 고과"],["1","영의정"],["0","꼴찌"]].map(([v,t])=>`<button data-tab="${v}" aria-pressed="${tab===v}">${t}</button>`).join("")}</div>
   <div class="five">${[...OFF].map(k=>{const no=tk?!S.tk[k].length:P.f.includes(k);return`<button data-k="${k}" ${no?"disabled":""}>${face(k)}${K[k][0]}<b>${tk?(S.tk[k].length?S.tk[k][0]+"냥":"없음"):P.f.includes(k)?"걸었음":"걸기"}</b>${S.sp?`<em>${TAL[k][2]}</em>`:""}</button>`}).join("")}</div>
   <p>${tk?"이번 고과에 1등 할 관리에게 겁니다. 2등이면 1냥, 빗나가면 1냥을 잃습니다. 고과를 선두로 시작한 관리는 3냥부터입니다.":`게임이 끝날 때 ${tab==="1"?"1등":"꼴찌"}일 관리에게 몰래 겁니다. 빨리 맞힐수록 최대 8냥.`}</p></div>
@@ -546,7 +582,7 @@ const why=e=>{const c=String(e?.code||e?.message||"");return c==="no_config"?"�
   :/permission/i.test(c)?"Firebase 규칙이 막고 있습니다. 규칙을 붙여 넣고 게시했는지 확인해주세요."
   :c==="conflict"?"다른 사람이 먼저 두었습니다.":"연결이 불안합니다. 잠시 뒤 다시 해보세요."};
 const getDb=()=>dbp||=connect().catch(e=>{dbp=null;throw e});
-function reset(){gen++;stage("");subs.forEach(f=>f());subs=[];clearTimeout(botT);S=null;queue=[];key="";busy=sending=false;host=false;room=null;mode="";code="";tileD=0;seats=[]}
+function reset(){gen++;stage("");introEnd();subs.forEach(f=>f());subs=[];clearTimeout(botT);S=null;queue=[];key="";busy=sending=false;host=false;room=null;mode="";code="";tileD=0;seats=[]}
 async function enter(c,make){
   const nm=$("nm").value.trim();if(!nm){$("msg").textContent="이름을 먼저 적어주세요.";$("nm").focus();return}
   LS.set("jul-name",nm);$("msg").textContent="연결하는 중입니다.";$("mk").disabled=$("jn").disabled=true;
